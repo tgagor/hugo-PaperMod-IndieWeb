@@ -31,7 +31,7 @@
     font-size: 12px;
 }
 
-.md-content a {
+.md-content a:not(.anchor) {
     text-underline-offset: 0.3rem;
     text-decoration: underline;
 }
@@ -40,21 +40,21 @@
     text-decoration: line-through;
 }
 
-.md-content dl,
-.md-content ol,
-.md-content p,
-.md-content figure,
-.md-content ul {
+.md-content dl:not(:last-child),
+.md-content ol:not(:last-child),
+.md-content p:not(:last-child),
+.md-content figure:not(:last-child),
+.md-content ul:not(:last-child) {
     margin-bottom: var(--content-gap);
 }
 
 .md-content ol,
 .md-content ul {
-    padding-inline-start: 20px;
+    padding-inline-start: 1.25rem;
 }
 
 .md-content li {
-    margin-top: 5px;
+    margin-top: 0.3rem;
 }
 
 .md-content li p {
@@ -88,18 +88,18 @@
 }
 
 .md-content table th,
-.md-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
+.md-content table:not(.highlight table, .gist .highlight) td {
     min-width: 80px;
-    padding: 8px 5px;
+    padding: 6px 13px;
     line-height: 1.5;
-    border-bottom: 1px solid var(--border);
+    border: 1px solid var(--border);
 }
 
 .md-content table th {
     text-align: start;
 }
 
-.md-content table:not(.highlighttable) td code:only-child {
+.md-content table td code:only-child {
     margin: auto 0;
 }
 
@@ -114,33 +114,8 @@
     direction: ltr;
 }
 
-.md-content li>.highlight {
-    margin-inline-end: 0;
-}
-
-.md-content ul pre {
-    margin-inline-start: calc(var(--gap) * -2);
-}
-
 .md-content .highlight pre {
     margin: 0;
-}
-
-.md-content .highlighttable {
-    table-layout: fixed;
-}
-
-.md-content .highlighttable td:first-child {
-    width: 40px;
-}
-
-.md-content .highlighttable td .linenodiv {
-    padding-inline-end: 0 !important;
-}
-
-.md-content .highlighttable td .highlight,
-.md-content .highlighttable td .linenodiv pre {
-    margin-bottom: 0;
 }
 
 .post-content code {
@@ -165,7 +140,7 @@
 .md-content blockquote {
     margin: 1rem 0;
     padding-inline-start: 1rem;
-    border-inline-start: 0.3rem solid var(--primary);
+    border-inline-start: 0.3rem solid var(--content);
 }
 
 .md-content hr {
@@ -213,11 +188,14 @@
 .md-content h6:hover .anchor {
     display: inline-flex;
     color: var(--secondary);
-    margin-inline-start: 8px;
+    margin-inline-start: 0.5em;
     font-weight: 500;
     user-select: none;
 }
 
+.anchor:hover {
+    color: var(--content) !important;
+}
 
 .md-content img.in-text {
     display: inline;

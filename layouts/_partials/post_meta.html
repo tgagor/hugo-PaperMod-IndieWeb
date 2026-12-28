@@ -1,0 +1,40 @@
+{{- $meta := slice }}
+
+{{- if not .Date.IsZero -}}
+    {{- $meta = $meta | append (printf "<span title='%s' class='dt-published'>%s</span>" (.Date | time.Format "2006-01-02T15:04:05-07:00") (.Date | time.Format (default ":date_long" site.Params.DateFormat))) }}
+{{- end }}
+
+{{- if (.Param "ShowReadingTime") -}}
+    {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime))) }}
+{{- end }}
+
+{{- if (.Param "ShowWordCount") -}}
+    {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "words" .WordCount | default (printf "%d words" .WordCount))) }}
+{{- end }}
+
+{{- if not (.Param "hideAuthor") -}}
+    {{- with (partial "author.html" .) }}
+        {{- $authorName := . }}
+        {{- $authorPhoto := "" }}
+        {{- $authorPage := site.GetPage (printf "/authors/%s" ($authorName | urlize)) }}
+        {{- if $authorPage }}
+            {{- $photo := $authorPage.Resources.GetMatch $authorPage.Params.photo }}
+            {{- if $photo }}
+                {{- $authorPhoto = $photo.Permalink }}
+            {{- else if $authorPage.Params.photo }}
+                {{- $authorPhoto = $authorPage.Params.photo | absURL }}
+            {{- end }}
+        {{- end }}
+        {{- if $authorPhoto }}
+            {{- $meta = $meta | append (printf "<span class='p-author h-card'>%s<img class='u-photo' src='%s' alt='%s' style='display:none' hidden></span>" $authorName $authorPhoto $authorName) }}
+        {{- else }}
+            {{- $meta = $meta | append (printf "<span class='p-author h-card'>%s</span>" $authorName) }}
+        {{- end }}
+    {{- end }}
+{{- end }}
+
+{{/* Combine all meta information into a single string with separators and render it as HTML.*/}}
+
+{{- with $meta }}
+    {{- delimit . "&nbsp;·&nbsp;" | safeHTML -}}
+{{- end -}}

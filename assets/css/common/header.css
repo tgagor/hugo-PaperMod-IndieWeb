@@ -3,9 +3,10 @@
     flex-wrap: wrap;
     justify-content: space-between;
     max-width: calc(var(--nav-width) + var(--gap) * 2);
-    margin-inline-start: auto;
-    margin-inline-end: auto;
+    margin: auto;
     line-height: var(--header-height);
+    padding: 0 var(--gap);
+    column-gap: var(--gap);
 }
 
 .header-nav a {
@@ -15,7 +16,6 @@
 .logo,
 .menu {
     display: flex;
-    margin: auto var(--gap);
 }
 
 .logo {
@@ -64,6 +64,10 @@
     display: inline-flex;
 }
 
+.nav-sep {
+    color: var(--secondary);
+}
+
 .lang-menu * {
     display: inherit;
     min-height: inherit;
@@ -82,10 +86,7 @@
     word-break: keep-all;
     overflow-x: auto;
     white-space: nowrap;
-}
-
-.menu li+li {
-    margin-inline-start: var(--gap);
+    column-gap: var(--gap);
 }
 
 .menu a {
@@ -94,5 +95,7 @@
 
 .menu .active {
     font-weight: 500;
-    border-bottom: 2px solid currentColor;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+    text-decoration-thickness: 2px;
 }
